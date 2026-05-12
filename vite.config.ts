@@ -1,11 +1,19 @@
-// Project configuration
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
+import tsconfigPaths from 'vite-tsconfig-paths'
 
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-
-// Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-// @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
 export default defineConfig({
-  tanstackStart: {
-    server: { entry: "server" },
+  plugins: [
+    TanStackRouterVite(),
+    react(),
+    tsconfigPaths(),
+  ],
+  build: {
+    outDir: 'dist/client',
+    emptyOutDir: true,
   },
-});
+  define: {
+    'globalThis.IS_CLIENT': 'true',
+  },
+})
